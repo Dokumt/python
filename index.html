@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Python</title>
+		<link rel="icon" type="image/x-icon" href="img/favicon.ico">
+		<link rel="stylesheet" href="style/style.css"/>
+	</head>
+	<body>
+		<section id="introduction">
+			<article>
+				<div>
+					<!--
+					noopener (Безопасность): Блокирует доступ новой вкладки к исходной (window.opener)
+						Это защищает от фишинговых атак, когда вредоносный сайт на новой вкладке может незаметно подменить страницу на вашей вкладке
+					noreferrer (Конфиденциальность + Безопасность): Делает то же самое, что и noopener, но дополнительно скрывает заголовок Referer
+						Целевой сайт не узнает, с какой именно страницы к нему пришли
+						
+					Атрибут noreferrer автоматически включает в себя функции noopener
+					Однако комбинацию rel="noopener noreferrer" до сих пор пишут для подстраховки и обратной совместимости со старыми браузерами
+					-->
+					<p>Скачать <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">python.org/downloads</a></p>
+				</div>
+			</article>
+			<article>
+				<div>
+					<p>Python Launcher</p>
+					<p>Команда <span class="console">py</span> — это утилита, которая помогает находить, выбирать и запускать разные версии Python в Windows<br>Она устанавливается вместе с Python 3.3 и новее</p>
+				</div>
+			</article>
+			<article>
+				<div>
+					<p>Интерактивная оболочка Python (REPL)</p>
+				</div>
+				<div class="flexContainer flexCenter flexAlignStart">
+					<p class="horizontalCenter">Запуск<br>на<br>Windows</p>
+					<div>
+						<p>Прожать клавиши</p>
+						<div class="flexContainer flexCenter">
+							<img src="img/buttonWindow.svg" alt="Клавиша Window" class="imgW">
+							<p class="horizontalCenter">+</p>
+							<img src="img/buttonR.svg" alt="Клавиша R" class="imgW">
+						</div>
+					</div>
+					<div>
+						<p>Выбрать консоль</p>
+						<p>cmd<br><span class="alternative">или</span><br>powershell</p>
+					</div>
+					<div>
+						<p>Ввести команду</p>
+						<p><span class="console">py</span><br><span class="alternative">или</span><br><span class="console">python</span></p>
+					</div>
+				</div>
+			</article>
+			<article>
+				<div class="flexContainer flexCenter">
+					<p>Флаги командной строки</p>
+				</div>
+				<div class="flexContainer">
+					<p>
+						<span class="console no-wrap">--version</span>
+						<br><span class="alternative">или</span><br>
+						<span class="console no-wrap">-V</span>
+					</p>
+					<p> - узнать установленную версию</p>
+				</div>
+				<div class="gridContainer column4 row2">
+					<p class="console horizontalCenter item1">py</p>
+					<p class="no-wrap textLeft"><span class="console">-0</span> <span class="alternative">или</span> <span class="console">--list</span></p>
+					<p class="textLeft">- список установленных версий Python</p>
+					<p class="horizontalCenter item1">отметка * означает версию по умолчанию</p>
+					<p class="no-wrap textLeft"><span class="console">-0p</span> <span class="alternative">или</span> <span class="console">--list-paths</span></p>
+					<p class="textLeft"> - этот же список с путями</p>
+				</div>
+				<div class="hideContainer">
+					<div class="flexContainer">
+						<p><span class="console cursor active no-wrap" onclick="visible(this)">-m</span></p>
+						<p> - (сокращение от module) запустить модуль как скрипт</p>
+					</div>
+					<div class="hide hidden">
+						<div>
+							<div>
+								<div class="flexContainer">
+									<p>Интерпретатор Python ищет подключаемые библиотеки и модули в списке путей<br>(переменная <span class="console">sys.path</span>)</p>
+								</div>
+								<div class="flexContainer">
+									<p>Шаблон команды<br>
+										<span class="console"><span class="yellow">python</span> <span class="grey">-m</span> <span class="white">имя_модуля</span></span>
+										<br><span class="alternative">или</span><br>
+										<span class="console"><span class="yellow">python</span> <span class="grey">-m</span> <span class="white">имя_пакета.имя_модуля</span></span>
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="hideContainer">
+					<div class="flexContainer">
+						<p><span class="console cursor active no-wrap" onclick="visible(this)">-c</span></p>
+						<p> - передаёт код в виде строки</p>
+					</div>
+					<div class="hide hidden">
+						<div>
+							<div>
+								<div class="flexContainer">
+									<p>Позволяет выполнить код прямо из командной строки без создания файла или входа в REPL</p>
+								</div>
+								<div class="flexContainer">
+									<p>
+										Шаблон команды<br>
+										<span class="console"><span class="yellow">python</span> <span class="grey">-c</span> <span class="green">"command"</span></span>
+									</p>
+								</div>
+								<div class="flexContainer">
+									<p>Пример:<br>Вызов сторонней функции<br><span class="console">python -c "from my_funcs import greet; greet('Sample')"</span></p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="flexContainer flexAlignStart">
+					<p><span class="console no-wrap">-i</span></p>
+					<p> - запуск интерактивной оболочки после выполнения скрипта<br>с доступом к переменным, функциям и объектам этого скрипта</p>
+				</div>
+				<div class="flexContainer">
+					<p><span class="console no-wrap">-O</span></p>
+					<p> - игнорировать инструкции проверки утверждений (<span class="console">assert</span>)</p>
+				</div>
+				<div class="hideContainer">
+					<div class="flexContainer">
+						<p><span class="console cursor active no-wrap" onclick="visible(this)">-OO</span></p>
+						<p> - игнорировать инструкции <span class="console">assert</span> и строки документации (Docstring)</p>
+					</div>
+					<div class="hide hidden">
+						<div>
+							<div>
+								<div class="flexContainer">
+									<p>Флаг предлагает быстрое решение, избавляя от необходимости комментировать инструкции <span class="console">assert</span> вручную</p>
+								</div>
+								<div class="flexContainer">
+									<p>Игнорирование строк документации бывает полезно в тех случаях, когда необходимо определить реальное время выполнения кода<br>
+										Их исключение может дать незначительный выигрыш в плане оптимизации
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="flexContainer">
+					<p><span class="console no-wrap">-W</span></p>
+					<p> - игнорировать все предупреждения</p>
+				</div>
+				<div class="hideContainer">
+					<div class="flexContainer">
+						<p><span class="console cursor active no-wrap" onclick="visible(this)">-v</span></p>
+						<p> - вывод инструкций импорта</p>
+					</div>
+					<div class="hide hidden">
+						<div>
+							<div>
+								<div class="flexContainer">
+									<p>Выводится детальная информация о ходе выполнения скрипта, включая сведения о загружаемых модулях и файлах</p>
+								</div>
+								<div class="flexContainer">
+									<p>Флаг является накопительным: добавление дополнительных символов «<span class="console">v</span>»<br>(например, «<span class="console">-vv</span>» или «<span class="console">-vvv</span>») повышает уровень детализации вывода</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="flexContainer">
+					<p><span class="console no-wrap">-x</span></p>
+					<p> - пропуск первой строки в скрипте</p>
+				</div>
+				<div class="hideContainer">
+					<div class="flexContainer">
+						<p><span class="console cursor active no-wrap" onclick="visible(this)">-E</span></p>
+						<p> - игнорировать все переменные окружения python</p>
+					</div>
+					<div class="hide hidden">
+						<div>
+							<div>
+								<div class="flexContainer">
+									<p>Помогает проверить поведение программы в «чистой» (изолированной) среде, если есть подозрение, что локальные переменные среды вызывают конфликт библиотек или странные ошибки</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</article>
+			<article>
+				<div class="flexContainer flexCenter">
+					<p>Функции REPL</p>
+				</div>
+				<div class="flexContainer">
+					<p>
+						<span class="console">exit()</span>
+						<br><span class="alternative">или</span><br>
+						<span class="console">quit()</span>
+					</p>
+					<p> - выход из командной оболочки</p>
+				</div>
+				<div class="flexContainer flexAlignStart">
+					<p><span class="console">dir()</span></p>
+					<div style="text-align: center;">
+						<p> - возвращает имена в текущей (локальной) области видимости<br>(если функция вызвана без аргументов)<br>
+						<span class="alternative">или</span><br>
+						атрибуты и функции переданного объекта</p>
+					</div>
+				</div>
+				<div class="hideContainer">
+					<div class="flexContainer">
+						<p><span class="console cursor active" onclick="visible(this)">help()</span> - интерактивная справочная система</p>
+					</div>
+					<div class="hide hidden">
+						<div>
+							<div>
+								<div class="flexContainer">
+									<p>Позволяет получить справку по любому объекту Python</p>
+								</div>
+								<div class="flexContainer fLeft">
+									<p><span class="console white">help> modules</span></p>
+									<p> - получить список всех доступных модулей</p>
+								</div>
+								<div class="flexContainer fLeft">
+									<p><span class="console white">help> keywords</span></p>
+									<p> - список всех ключевых слов языка Python</p>
+								</div>
+								<div class="flexContainer fLeft">
+									<p><span class="console white">help> symbols</span></p>
+									<p> - список используемых операторов и символов</p>
+								</div>
+								<div class="flexContainer fLeft">
+									<p><span class="console white">help> q</span></p>
+									<p> - выход из режима справки обратно в консоль REPL</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>	
+			</article>
+			<article>
+				<div>
+					<p>Виртуальные окружения</p>
+					<p>Виртуальное окружение — это изолированная среда Python,<br>представляющая
+					собой папку,<br>в которой находятся все нужные исполняемые файлы и библиотеки<br>
+					<span class="alternative">(каждый проект получает собственную копию нужных пакетов)</span>
+					</p>
+				</div>
+			</article>
+			<article>
+				<div>
+					<p>Способы создать виртуальное окружение:</p>
+					<p>Модуль <span class="console">venv</span> из стандартной библиотеки Python<br>
+					<span class="alternative">или</span><br>
+					сторонний пакет <span class="console">virtualenv</span> (для ранних выпусков Python)
+					</p>
+				</div>
+			</article>
+			<article>
+				<div>
+					<p>Порядок работы с <span class="console">venv</span></p>
+					<p>1. Открыть консоль в папке с проектом</p>
+					<p>2. Создать виртуальное окружение</p>
+					<p>3. Активировать окружение</p>
+					<p>4. Деактивировать окружение, чтобы выйти из него</p>
+				</div>
+			</article>
+		</section>
+
+		<script src="script/script.js"></script>
+		<script src="script/scroll.js"></script>
+		<script src="script/articleStyle.js"></script>
+	</body>
+</html>

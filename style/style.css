@@ -1,0 +1,250 @@
+@font-face {
+	font-family: "Arista Pro";  
+	src: url("fonts/AristaPro-Light.ttf") format("truetype"); 
+	font-style: normal; 
+	font-weight: normal;
+}
+
+@font-face {
+	font-family: "Futura";  
+	src: url("fonts/Futura-PT.ttf") format("truetype"); 
+	font-style: normal; 
+	font-weight: normal;
+}
+
+@font-face {
+	font-family: "AnonymousPro";  
+	src: url("fonts/AnonymousPro-Regular.ttf") format("truetype"); 
+	font-style: normal; 
+	font-weight: normal;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+	font: 21px Futura, tahoma, sans-serif;
+	line-height: 0.9; /* Межстрочный интервал */
+	background: #363636;
+	margin: 0;
+}
+
+a {
+	font: 21px Arista Pro, tahoma, sans-serif;
+	color: #99c3ff;
+	text-decoration: none; /* Убрать подчеркивание */
+}
+/*Задали отступ (расстояние) между абзацами*/
+p{
+	margin: 10px 5px;
+}
+/*стиль для промежуточного текста между двумя абзацами или сноска*/
+.alternative {
+	display: inline-block;
+	font-size: 19px;
+	font-style: italic;
+	margin: 3px auto;
+}
+
+img {
+	margin: auto 5px;
+}
+
+.imgW {
+	width: 4vw; /*4% от ширины экрана*/
+}
+
+.imgH {
+	height: 4vh;
+}
+
+.console {
+	font: 21px AnonymousPro, Courier, monospace;
+}
+
+.white {
+	color: #CCCCC2;
+}
+
+.yellow {
+	color: #ffff00;
+}
+
+.grey {
+	color: #232323;
+}
+
+.green {
+	color: #00af9d;
+}
+/*запрет переноса строки*/
+.no-wrap {
+  white-space: nowrap;
+}
+
+article {
+	margin-bottom: 10px; /* Внешний отступ снизу */
+	background: #5e5e5e;
+	border-top: solid 2.5px #919191;
+	border-bottom: solid 2.5px #919191;
+	text-align: center;
+}
+/*Ограничиваем ширину раздела, чтобы содержимое не растягивалось слишком сильно и не прижималось к краям страницы */
+article > * {
+	max-width: 45%;
+	margin: 10px auto; /* Внешний отступ между дочерними тегами сверху и снизу 10px, по бокам выравнивание по середине */
+}
+
+/*
+Стиль для первого раздела(класс устанавливается в articleStyle.js)
+Убираем границу сверху
+*/
+.global-first-article {
+	padding-top: 10px;
+	border-top: 0;
+}
+/*
+Стиль для второго раздела
+Убираем границу снизу
+*/
+.global-last-article {
+	padding-bottom: 10px;
+	margin-bottom: 0;
+	border-bottom: 0;
+}
+
+.hide {
+	display: grid; 
+	grid-template-rows: 1fr; /*анимируем размер строки*/
+	transition: 0.5s grid-template-rows ease;
+}
+
+.hide > div { /*скрываемый блок вынесен отдельно, иначе box-shadow будет виден всегда*/
+	overflow: hidden; /*скрываем тени, выходящие за рамки 0fr*/
+}
+/*блок с затемнением*/
+.hide > div > div { /* двойная структура div > div нужна, чтобы избавиться от скачков отсутпов*/
+	display: inline-block;
+	padding: 5px;
+	margin: 8px;
+	box-shadow: rgba(0, 0, 0, 0.09) 0px -2px 2px, rgba(0, 0, 0, 0.09) 0px -4px 4px, rgba(0, 0, 0, 0.09) 0px -8px 8px;
+}
+
+.hidden {
+	grid-template-rows: 0fr;
+}
+/*Выравнивание flex-контейнеров по центру*/
+.hide > div > div > * {
+	justify-content: center;
+}
+
+.hide > div > div > div.fLeft {
+	justify-content: left;
+}
+
+.flexContainer {
+	display: flex;
+	align-items: center; /*выравнивает элементы внутри контейнера по поперечной оси (вертикаль)*/
+}
+
+.flexCenter {
+	justify-content: center; /*выравнивает флекс-элементы внутри флекс-контейнера по основной оси*/
+}
+
+/* значение по умолчанию justify-content:flex-start, поэтому не всегда обазятельно прописывать этот класс*/
+.flexLeft {
+	justify-content: left;
+}
+
+.flexRight {
+	justify-content: right;
+}
+
+.flexColumn {
+	flex-direction: column;
+}
+
+.flexAlignStart {
+	align-items: self-start; /*Элементы по вертикали вверху*/
+}
+/*Горизонтальное выравниваение элемента flex-контейнера*/
+.horizontalCenter { 
+	align-self: center;
+}
+
+.gridContainer {
+	display: grid;
+}
+
+.column4 {
+	grid-template-columns: repeat(4, auto);
+}
+
+.row2 {
+	grid-template-rows: repeat(2, 1fr);
+}
+
+.item1 {
+	grid-row: span 2;
+}
+
+.textLeft {
+	text-align: left;
+}
+
+
+.cursor {
+	cursor: pointer;
+	position: relative;
+}
+/*тень в левом нижнем углу для непрожатого курсора(класс hidden активен)*/
+.cursor.active::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 10px; 
+	height: 10px;
+	box-shadow: -5px 5px 4px 0px rgba(0, 0, 0, 0.4);
+	transition-duration: 0.5s;
+}
+/*анимация для непрожатого курсора*/
+.cursor.active:hover::after {
+	width: 100%; 
+	height: 100%;
+}
+/*анимация для прожатого курсора(класс hidden скрыт)*/
+.cursor.inactive::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%; 
+	height: 100%;
+	box-shadow: -5px 5px 4px 0px rgba(187, 4, 4, 0.4);
+	transition-duration: 0.5s;
+}
+
+/*ширина экрана меньше или равна 1000px*/
+@media (max-width: 1000px) {
+
+	article > * {
+		max-width: 70%;
+	}
+
+	img {
+		width: 6vw;
+	}
+}
+
+@media (max-width: 500px) {
+
+	article > * {
+		max-width: 90%;
+	}
+
+	img {
+		width: 10vw;
+	}
+}

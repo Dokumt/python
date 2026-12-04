@@ -1,0 +1,76 @@
+								<div class="flexContainer">
+									<p></p>
+								</div>
+
+
+<article>
+	<div>
+		
+	</div>
+</article>
+
+
+				<div class="hideContainer">
+					<div class="flexContainer">
+						<p><span class="console cursor active" onclick="visible(this)"></span></p>
+					</div>
+					<div class="hide hidden">
+						<div>
+							<div>
+								<div class="flexContainer">
+									<p></p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+Инструкции проверки утверждений (assert)
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>Python</title>
+		<link rel="icon" type="image/x-icon" href="img/favicon.ico">
+		<link rel="stylesheet" href="style/style.css"/>
+	</head>
+	<body>
+		<section id="introduction">
+			<article class="first">
+				<div class="flexContainer flexCenter">
+					<!--
+					noopener (Безопасность): Блокирует доступ новой вкладки к исходной (window.opener)
+						Это защищает от фишинговых атак, когда вредоносный сайт на новой вкладке может незаметно подменить страницу на вашей вкладке
+					noreferrer (Конфиденциальность + Безопасность): Делает то же самое, что и noopener, но дополнительно скрывает заголовок Referer
+						Целевой сайт не узнает, с какой именно страницы к нему пришли
+						
+					Атрибут noreferrer автоматически включает в себя функции noopener
+					Однако комбинацию rel="noopener noreferrer" до сих пор пишут для подстраховки и обратной совместимости со старыми браузерами
+					-->
+					<p>Скачать <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">python.org/downloads</a></p>
+				</div>
+			</article>
+			<article>
+				<div class="flexContainer flexCenter">
+					<p>Интерактивная оболочка Python</p>
+					<p>Запуск на Windows</p>
+					<p>WIN + R</p>
+					<p>cmd или powershell</p>
+					<p>py или python</p>
+				</div>
+			</article>
+		</section>
+
+		<script src="script/script.js"></script>
+		<script src="script/scroll.js"></script>
+	</body>
+</html>
+
+
+
+<div>
+	<p><span class="console">dir()</span> - возвращает имена в текущей (локальной) области видимости<br>(если функция вызвана без аргументов)</p>
+	<p><i>или</i></p>
+	<p>атрибуты и функции переданного объекта</p>
+</div>
