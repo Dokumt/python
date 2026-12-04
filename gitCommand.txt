@@ -6,5 +6,5 @@ git remote add origin https://github.com/Dokumt/python.git
 
 git pull
 
-git fetch origin
-git reset --hard origin/main
+git fetch origin    актуальное состояние удалённого репозитория (без слияния с вашими файлами)
+git reset --hard origin/main   отменить абсолютно все локальные изменения во всех файлах и сделать папку точной копией удалённого репозитория
