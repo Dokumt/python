@@ -1,0 +1,6 @@
+git add . (или имя файла)
+git commit -m "text"
+
+git remote add origin https://github.com/Dokumt/python.git
+
+git push -u origin main
