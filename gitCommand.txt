@@ -3,4 +3,4 @@ git commit -m "text"
 
 git remote add origin https://github.com/Dokumt/python.git
 
-git push -u origin main
+git push -u origin main(1 раз) потом можно git push
