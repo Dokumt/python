@@ -5,3 +5,6 @@
 git remote add origin https://github.com/Dokumt/python.git
 
 git pull
+
+git fetch origin
+git reset --hard origin/main
