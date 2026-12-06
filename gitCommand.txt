@@ -1,3 +1,6 @@
+git config --global user.name "Ваше Имя"
+git config --global user.email "you@example.com"
+
 git status
 
 1)git add . (или имя файла)
