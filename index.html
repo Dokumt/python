@@ -312,7 +312,32 @@
 				<div>
 					<p>Порядок работы с <span class="console">venv</span></p>
 					<p>1. Открыть консоль в папке с проектом</p>
-					<p>2. Создать виртуальное окружение</p>
+					<div class="hideContainer">
+						<div class="flexContainer flexCenter">
+							<p>2. <span class="cursor active" onclick="visible(this)">Создать</span> виртуальное окружение<br>
+								<span class="console">
+									<span class="yellow">python</span> <span class="grey">-m</span> <span class="white">venv путь_к_окружению</span>
+								</span>
+							</p>
+						</div>
+						<div class="hide hidden">
+							<div>
+								<div>
+									<div class="flexContainer">
+										<p>Пример:</p>
+									</div>
+									<div class="flexContainer">
+										<p>
+											<span class="console">
+												<span class="yellow">python</span> <span class="grey">-m</span> <span class="white">venv virtual</span><br>
+												<span class="yellow">py</span> <span class="white">-3.14</span> <span class="grey">-m</span> <span class="white">venv mainVenv\virtual</span>
+											</span>
+										</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
 					<p>3. Активировать окружение</p>
 					<p>4. Деактивировать окружение, чтобы выйти из него</p>
 				</div>
