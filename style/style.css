@@ -232,10 +232,11 @@ article > * {
 	article > * {
 		max-width: 70%;
 	}
-
+	/*
 	img {
 		width: 6vw;
 	}
+		*/
 }
 
 @media (max-width: 500px) {
@@ -243,8 +244,9 @@ article > * {
 	article > * {
 		max-width: 90%;
 	}
-
+	/*
 	img {
 		width: 10vw;
 	}
+		*/
 }

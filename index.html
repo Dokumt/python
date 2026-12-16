@@ -24,6 +24,33 @@
 				</div>
 			</article>
 			<article>
+				<div>
+					<p>Скрипт — это исполняемый код</p>
+					<p>Модуль — это код, сохраненный в файле с расширениием .py</p>
+				</div>
+				<div class="hideContainer">
+					<div class="flexContainer flexCenter">
+						<p>Пакет — это папка (директория), включающая в себя другие папки и модули<br>
+							Чтобы обозначить папку как пакет нужно создать специальный файл <span class="cursor active" onclick="visible(this)">__init__.py</span>
+						</p>
+					</div>
+					<div class="hide hidden">
+						<div>
+							<div>
+								<div class="flexContainer">
+									<p>
+										Файл автоматически выполняется при первом импорте пакета или его подмодуля<br>
+										Файл __init__.py может быть пустым или содержать переменную массового импорта <span class="console">__all__</span><br>
+										Список <span class="console">__all__</span> определяет, какие именно имена будут экспортированны при вызове <span class="console">from мой_пакет import *</span><br>
+										Файл подходит для хранения метаданных пакета или базовой настройки окружения
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</article>
+			<article>
 				<div class="hideContainer">
 					<div class="flexContainer flexCenter">
 						<p>Версия, запускаемая командой <span class="console">python</span>, определяется переменной <span class="console cursor active" onclick="visible(this)">PATH</span></p>
@@ -392,6 +419,11 @@
 					<p>Установить все из файла<br>
 						<span class="console">pip install -r requirements.txt</span>
 					</p>
+				</div>
+			</article>
+			<article>
+				<div>
+
 				</div>
 			</article>
 		</section>
