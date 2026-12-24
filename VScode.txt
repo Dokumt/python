@@ -1,0 +1,72 @@
+
+обернуть выделенный текст в кастомный тег со своими классами visual studio code
+
+Быстрее всего сделать это через встроенный Emmet: Wrap with Abbreviation — без установки расширений.
+
+Быстрый способ
+
+1. Выделите нужный текст в редакторе.
+2. Откройте палитру команд: Ctrl + Shift + P (на macOS — Cmd + Shift + P).
+3. Выберите Emmet: Wrap with Abbreviation.
+4. Введите аббревиатуру тега и классов и нажмите Enter:
+	• my-tag.class-one.class-two → <my-tag class="class-one class-two">текст</my-tag>
+	• custom-card.card.card--featured[data-role="hero"] → добавит и классы, и атрибуты
+
+Горячая клавиша под себя
+
+Чтобы не открывать палитру каждый раз:
+1. Откройте горячие клавиши: Ctrl + K Ctrl + S (или нажмите шестерёнку рядом с командой в списке).
+2. Найдите Emmet: Wrap with Abbreviation и повесьте удобную комбинацию (например, Ctrl + Shift + G или Alt + W).
+
+Полезные нюансы
+
+• Несколько строк по отдельности: если нужно обернуть каждую выделенную строку в свой тег, используйте Emmet: Wrap Individual Lines with Abbreviation.
+• Через расширение: если хочется отдельный сценарий под теги, можно глянуть htmltagwrap (по умолчанию Alt + W / Option + W), но для кастомных имён и классов Emmet обычно гибче.
+• Если в файле JSX/TSX, проверьте, что Emmet включён для нужного языка (emmet.includeLanguages), иначе подсказки могут вести себя иначе.
+Если нужно сделать это в один клик без ввода классов, уточните:
+• Имя тега и список классов
+• Формат файла (HTML, JSX/TSX, Vue, Markdown)
+Подскажу готовый пользовательский сниппет или биндинг в keybindings.json.
+
+
+
+Для обёртывания в <span class="console"></span> в HTML-файлах по одной горячей клавише проще всего использовать биндинг в keybindings.json.
+
+Вариант 1: Сразу по горячей клавише (рекомендую)
+
+Этот способ не требует вызова меню сниппетов.
+1. Откройте палитру команд: Ctrl + Shift + P (на macOS — Cmd + Shift + P).
+2. Введите и выберите Preferences: Open Keyboard Shortcuts (JSON).
+3. Добавьте в массив правил следующий блок:
+json
+[
+  {
+    "key": "alt+c",
+    "command": "editor.action.insertSnippet",
+    "when": "editorTextFocus && editorLangId == html",
+    "args": {
+      "snippet": "<span class=\"console\">$TM_SELECTED_TEXT</span>"
+    }
+  }
+]
+Используйте код с осторожностью.
+Как пользоваться: выделите текст в .html файле и нажмите Alt + C (комбинацию можно поменять на любую удобную).
+
+Вариант 2: Через пользовательский сниппет (если тегов несколько)
+
+Если вы часто оборачиваете текст в разные заготовки и хотите выбирать их по префиксу:
+1. Нажмите Ctrl + Shift + P → выберите Snippets: Configure User Snippets.
+2. Выберите html.json.
+3. Добавьте шаблон:
+json
+{
+  "Wrap in span.console": {
+    "prefix": "wconsole",
+    "body": [
+      "<span class=\"console\">$TM_SELECTED_TEXT</span>"
+    ],
+    "description": "Обернуть выделенный текст в span.console"
+  }
+}
+Используйте код с осторожностью.
+Как пользоваться: выделите текст → Ctrl + Shift + P → Insert Snippet → выберите Wrap in span.console.
